@@ -10,7 +10,13 @@ where `idx` is a unique numeric ID, `tax` means "taxonomy", and `lat`/`lng` == "
 
 ### <a name="geocoding"></a> a. Geocoding (optional)
 
-If you need to obtain `lat`/`lng` from `address`, you can use the geocoding script in the [pipeline repo](https://github.com/energy-society/energy-industry-maps-pipeline) **(TODO)**
+If you need to obtain `lat`/`lng` from `address`, there are a few options. You can:
+* Go to the [U.S. Census Bureau's Geocoder](https://geocoding.geo.census.gov/geocoder/), which does batch geocoding via CSV file upload, or programmatic REST access. For these maps, batch is probably good. They offer a sample CSV that shows what format is needed in order to get valid results.
+* Use the [geocoding script](https://github.com/energy-society/energy-industry-maps/pipeline) in this repo to geocode the data using the Google Geocoding API. In order to use it, you'll need to paste your API key into the script. (It should be obvious where.) Prerequisite: A valid API key. **N.B.: Google's geocoding API is not free!** There are plenty of resources elsewhere online about how to set up an API key/account. Usage:
+```
+python geocode_w_google.py <input_csv> <output_csv>
+```
+This script requires Python 3.8 or later.
 
 ## 2. The pipeline
 
