@@ -6,7 +6,7 @@ At this point, we assume you have a list of POIs in a spreadsheet, and it's been
 ```
 idx company city tax1 tax2 tax3 website lat lng
 ```
-where `idx` is a unique numeric ID, `tax` means "taxonomy", and `lat`/`lng` == "latitude"/"longitude". **If `lat`/`lng` are not present at this point, you'll need to ensure that there's an `address` column in the csv and you'll have to go through the process of [geocoding](#geocoding).
+where `idx` is a unique numeric ID, `tax` means "taxonomy", and `lat`/`lng` == "latitude"/"longitude". **If `lat`/`lng` are not present at this point, you'll need to ensure that there's an `address` column in the csv and you'll have to go through the process of [geocoding](#geocoding).**
 
 ### <a name="geocoding"></a> a. Geocoding (optional)
 
