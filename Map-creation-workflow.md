@@ -25,7 +25,7 @@ The pipeline consist of four distinct "flows", steps which together take the dat
 
 ### <a name="geocoding"></a> Flow 1: Geocoding (optional)
 
-**TODO: include geocoding flow diagram**
+<img alt="geocoding flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-1-geocoding.png" width=400 />
 
 If you need to obtain `lat`/`lng` from `address`, there are a few options. You can:
 * Go to the [U.S. Census Bureau's Geocoder](https://geocoding.geo.census.gov/geocoder/), which does batch geocoding via CSV file upload, or programmatic REST access. For these maps, batch is probably good. They offer a sample CSV that shows what format is needed in order to get valid results.
@@ -37,7 +37,7 @@ This script requires Python 3.8 or later.
 
 ### <a name="latlng-correction"></a> Flow 2: Lat/lng correction (optional)
 
-**TODO: include lat/lng correction flow diagram**
+<img alt="lat/lng correction flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-2-latlng-correction.png" width=600 />
 
 If you've attached lat/lng to all the data by hand, it's possible you won't need this step. If you used a geocoding service, however, then there's a good chance that several entities will have ended up at exactly the same location, and will end up stacked on top of one another in the map.
 
@@ -53,7 +53,7 @@ python convert_geojson_to_csv.py <input_geojson> <output_csv>
 
 ### <a name="validation"></a> Flow 3: Validation
 
-**TODO: include validation flow diagram**
+<img alt="validation flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-3-validation.png" width=750 />
 
 Now we want to check that the data is valid. This consists of several checks:
 - all listed categories are valid members of the official taxonomy
@@ -72,7 +72,7 @@ If validation passes, we can move on!
 
 ### <a name="finalization"></a> Flow 4: Finalization
 
-**TODO: Add validation flow diagram**
+<img alt="finalization flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-4-finalization.png" width=750 />
 
 Once the data has been validated, we can _finalize_ it, i.e. convert the data into the form in which it will be served in the app. To do this, run
 ```
