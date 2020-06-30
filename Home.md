@@ -1,1 +1,1 @@
-Check out the page on [map creation workflow](https://github.com/energy-society/energy-industry-maps/wiki/Map-creation-workflow) for detailed instructions on how to turn your Excel spreadsheet (boring, but important!) into a map (beautiful, we hope!).
+Check out the page on [map deploymen workflow](https://github.com/energy-society/energy-industry-maps/wiki/Map-deploymen-workflow) for detailed instructions on how to turn your Excel spreadsheet (boring, but important!) into a map (beautiful, we hope!).
