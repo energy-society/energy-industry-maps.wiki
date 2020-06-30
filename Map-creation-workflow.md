@@ -1,6 +1,17 @@
 This page documents the process for how to get from a spreadsheet of companies to a new map, deployed to the site.
 
-## The spreadsheet
+## Table of Contents
+
+- [The spreadsheet](#spreadsheet)
+- [The pipeline](#pipeline)
+  - [Flow 1: Geocoding (optional)](#geocoding)
+  - [Flow 2: Lat/lng correction (optional)](#latlng-correction)
+  - [Flow 3: Validation](#validation)
+  - [Flow 4: Finalization](#finalization)
+- [Hooking up the new map](#hooking-it-up)
+  - [In-depth Git update instructions](#in-depth-git)
+
+## <a name="spreadsheet"></a> The spreadsheet
 
 At this point, we assume you have a list of POIs in a spreadsheet, and it's been exported to a csv. The csv MUST contain the following columns, in any order:
 ```
@@ -8,7 +19,7 @@ company city tax1 tax2 tax3 website lat lng
 ```
 (where `tax` means "taxonomy" and `lat`/`lng` are latitude and longitude). The csv CAN contain other columns; they will be discarded during finalization. **If `lat`/`lng` are not present at this point, you'll need to go through the process of [geocoding](#geocoding), which requires an `address`.**
 
-## The pipeline
+## <a name="pipeline"></a> The pipeline
 
 The pipeline consist of four distinct "flows", steps which together take the data from initial spreadsheet to final form. They should be run in order. Geocoding and lat/lng correction are optional.
 
@@ -24,7 +35,7 @@ python geocode_w_google.py <input_csv> <output_csv>
 ```
 This script requires Python 3.8 or later.
 
-### Flow 2: Lat/lng correction (optional)
+### <a name="latlng-correction"></a> Flow 2: Lat/lng correction (optional)
 
 **TODO: include lat/lng correction flow diagram**
 
@@ -40,7 +51,7 @@ python convert_geojson_to_csv.py <input_geojson> <output_csv>
 ```
 (**TODO: link**) to convert this file back into a CSV, which should now replace the source of truth.
 
-### Flow 3: Validation
+### <a name="validation"></a> Flow 3: Validation
 
 **TODO: include validation flow diagram**
 
@@ -59,7 +70,7 @@ If validation fails, there are issues that need to be corrected in the data befo
 
 If validation passes, we can move on!
 
-### Flow 4: Finalization
+### <a name="finalization"></a> Flow 4: Finalization
 
 **TODO: Add validation flow diagram**
 
@@ -71,7 +82,7 @@ If the data is invalid, the operation will fail and you'll have to go back to th
 
 If the data is valid, the operation will succeed and create a JSON in the appropriate folder.
 
-## Hooking up the new map
+## <a name="hooking-it-up"></a> Hooking up the new map
 
 Now that you have a final GeoJSON, we need to configure the new map. This requires the following pieces of information:
   - A short, unique identifier for the location. By convention, this should be all lowercase, with no spaces, with the only special character allowed being a hyphen ("`-`"). This will be used as the internal identifier for the location, and will show up in the location bar after the `#` character (e.g. `#chicago`).
@@ -83,7 +94,7 @@ Now that you have a final GeoJSON, we need to configure the new map. This requir
 
 You can see an example of these properties in [the config](https://github.com/energy-society/energy-industry-maps/blob/develop/src/config.js).
 
-### In-depth Git update instructions
+### <a name="in-depth-git"></a> In-depth Git update instructions
 
 To make these changes yourself, you'll have to fork the repository, update the config, and submit a pull request. If you know how to do all that, great! If not, read on:
 
