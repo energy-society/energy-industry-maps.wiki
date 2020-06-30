@@ -1,5 +1,7 @@
 This page documents the process for how to get from a spreadsheet of companies to a new map, deployed to the site.
 
+<img alt="map creation workflow" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/map-creation-workflow.png" width="800" />
+
 ## 1. The spreadsheet
 
 At this point, we assume you have a list of POIs in a spreadsheet, and it's been exported to a csv. The csv MUST contain the following columns, in any order:
