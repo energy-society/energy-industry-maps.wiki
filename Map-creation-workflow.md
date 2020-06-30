@@ -30,14 +30,27 @@ Upload the csv to Mapbox Studio as a new dataset **(TODO: username/account detai
 
 ## 4. Hooking up the new map
 
-Now that you have a final GeoJSON, we need to configure the new map:
-* Clone this repository and get started developing by running `npm install` and `npm start` to run the dev server.
-* Create a config in **(TODO)** that follows the example in **(TODO)**. This should contain at least:
-  - The ID of the dataset
-  - The title (name of location)
-  - The `flyTo` and `center` locations (longitude/latitude pairs)
-  - etc.
-* Verify that the new map loads!
+Now that you have a final GeoJSON, we need to configure the new map. This requires the following pieces of information:
+  - A short, unique identifier for the location. By convention, this should be all lowercase, with no spaces, with the only special character allowed being a hyphen ("`-`"). This will be used as the internal identifier for the location, and will show up in the location bar after the `#` character (e.g. `#chicago`).
+  - `title`: The title to be displayed on the map when your location is selected.
+  - `shortName`: The short name of the location, e.g. "Silicon Valley" where the `title` was "Silicon Valley Energy Ecosystem". This value will appear in the location selector dropdown.
+  - `datasetId`: The unique identifier assigned to your newly created dataset when uploaded to Mapbox. This will be used to retrieve the data from the Mapbox API.
+  - `center`: `[lng, lat]`, the initial position of the map while the data loads for your location.
+  - `flyTo`: `[lng, lat]`, the position the map will fly to when the data loads for your location. For best visual impact, this should be slightly different from `center`, so as to create a small amount of motion.
 
-Once things are looking good, create a pull request with the code changes, and we'll review/merge/deploy.
-  - The `flyTo` 
+You can see an example of these properties in [the config](https://github.com/energy-society/energy-industry-maps/blob/develop/src/config.js).
+
+### In-depth Git update instructions
+
+To make these changes yourself, you'll have to fork the repository, update the config, and submit a pull request. If you know how to do all that, great! If not, read on:
+
+* Fork the repository and clone locally
+* Update [the config](https://github.com/energy-society/energy-industry-maps/blob/develop/src/config.js) with the values described above
+* Check that the change has taken effect:
+  - Get started developing by running `npm install` (or `yarn install`) and `npm start` (or `yarn start`) to run the dev server. (See the main README if you're not sure what `npm` and `yarn` are.)
+  - Navigate to http://localhost:3000 and verify that your new location shows up in the dropdown and the dataset loads properly.
+* Commit your changes locally (`git add src/config.js; git commit`)
+* Push your changes to GitHub (`git push origin develop`)
+* Open a pull request to this repository ([help](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests))
+
+That's it! Wait for our review, and we'll merge your changes (or suggest edits) and deploy the updated app.
