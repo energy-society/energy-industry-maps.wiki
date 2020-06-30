@@ -1,16 +1,20 @@
 This page documents the process for how to get from a spreadsheet of companies to a new map, deployed to the site.
 
-<img alt="map creation workflow" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/map-creation-workflow.png" width="800" />
-
-## 1. The spreadsheet
+## The spreadsheet
 
 At this point, we assume you have a list of POIs in a spreadsheet, and it's been exported to a csv. The csv MUST contain the following columns, in any order:
 ```
-idx company city tax1 tax2 tax3 website lat lng
+company city tax1 tax2 tax3 website lat lng
 ```
-where `idx` is a unique numeric ID, `tax` means "taxonomy", and `lat`/`lng` == "latitude"/"longitude". (The csv CAN contain other columns; they will be discarded later on.) **If `lat`/`lng` are not present at this point, you'll need to go through the process of [geocoding](#geocoding), which requires an `address`.**
+(where `tax` means "taxonomy" and `lat`/`lng` are latitude and longitude). The csv CAN contain other columns; they will be discarded during finalization. **If `lat`/`lng` are not present at this point, you'll need to go through the process of [geocoding](#geocoding), which requires an `address`.**
 
-### <a name="geocoding"></a> a. Geocoding (optional)
+## The pipeline
+
+The pipeline consist of four distinct "flows", steps which together take the data from initial spreadsheet to final form. They should be run in order. Geocoding and lat/lng correction are optional.
+
+### <a name="geocoding"></a> Flow 1: Geocoding (optional)
+
+**TODO: include geocoding flow diagram**
 
 If you need to obtain `lat`/`lng` from `address`, there are a few options. You can:
 * Go to the [U.S. Census Bureau's Geocoder](https://geocoding.geo.census.gov/geocoder/), which does batch geocoding via CSV file upload, or programmatic REST access. For these maps, batch is probably good. They offer a sample CSV that shows what format is needed in order to get valid results.
@@ -20,17 +24,54 @@ python geocode_w_google.py <input_csv> <output_csv>
 ```
 This script requires Python 3.8 or later.
 
-## 2. The pipeline
+### Flow 2: Lat/lng correction (optional)
 
-Next, run the csv through the normalization script **(link TODO)**.
+**TODO: include lat/lng correction flow diagram**
 
-## 3. Upload to Mapbox Studio
+If you've attached lat/lng to all the data by hand, it's possible you won't need this step. If you used a geocoding service, however, then there's a good chance that several entities will have ended up at exactly the same location, and will end up stacked on top of one another in the map.
 
-Upload the csv to Mapbox Studio as a new dataset **(TODO: username/account details?)**. You can edit this data in the studio editor, which provides a map view, especially handy for editing lat/lng by clicking and dragging. This upload process also converts the csv into a [GeoJSON](https://geojson.org/), a common format for geo data.
+To resolve this, we want to spread out the entities that get clustered. (We haven't figured out a fancy way to do this automagically yet.) [Mapbox Studio](https://studio.mapbox.com/) is a great way to accomplish this, since you can click and drag entities to update their lat/lng.
 
-### a. Move to hosting service? (unsure)
+Upload the source-of-truth CSV to Mapbox Studio as a new dataset. You'll have to create an account to do this. **(TODO: Should we provide an account?)**. Edit this data in the studio editor, which provides a map view, where you can edit lat/lng by clicking and dragging as described above. This upload process also converts the csv into a [GeoJSON](https://geojson.org/), a common format for geo data.
 
-## 4. Hooking up the new map
+Once you're done editing, save the dataset and download it as a GeoJSON. You'll then use
+```
+python convert_geojson_to_csv.py <input_geojson> <output_csv>
+```
+(**TODO: link**) to convert this file back into a CSV, which should now replace the source of truth.
+
+### Flow 3: Validation
+
+**TODO: include validation flow diagram**
+
+Now we want to check that the data is valid. This consists of several checks:
+- all listed categories are valid members of the official taxonomy
+- no duplicate entities
+- no missing values in critical fields (e.g. lat/lng, company name, primary category)
+- no misspelled cities (detected by low-frequency entries similar to others)
+
+Validate the data by running
+```
+python validate.py <source_of_truth_csv>
+```
+
+If validation fails, there are issues that need to be corrected in the data before going on to the last step. 
+
+If validation passes, we can move on!
+
+### Flow 4: Finalization
+
+**TODO: Add validation flow diagram**
+
+Once the data has been validated, we can _finalize_ it, i.e. convert the data into the form in which it will be served in the app. To do this, run
+```
+python finalize.py <source_of_truth_csv> <name_of_location>
+```
+If the data is invalid, the operation will fail and you'll have to go back to the validation step.
+
+If the data is valid, the operation will succeed and create a JSON in the appropriate folder.
+
+## Hooking up the new map
 
 Now that you have a final GeoJSON, we need to configure the new map. This requires the following pieces of information:
   - A short, unique identifier for the location. By convention, this should be all lowercase, with no spaces, with the only special character allowed being a hyphen ("`-`"). This will be used as the internal identifier for the location, and will show up in the location bar after the `#` character (e.g. `#chicago`).
