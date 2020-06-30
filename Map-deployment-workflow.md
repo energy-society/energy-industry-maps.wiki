@@ -15,9 +15,9 @@ This page documents the process for how to get from a spreadsheet of companies t
 
 At this point, we assume you have a list of POIs in a spreadsheet, and it's been exported to a csv. The csv MUST contain the following columns, in any order:
 ```
-company city tax1 tax2 tax3 website lat lng
+idx company city tax1 tax2 tax3 website lat lng
 ```
-(where `tax` means "taxonomy" and `lat`/`lng` are latitude and longitude). The csv CAN contain other columns; they will be discarded during finalization. **If `lat`/`lng` are not present at this point, you'll need to go through the process of [geocoding](#geocoding), which requires an `address`.**
+where `idx` is a unique positive integer index, `tax` means "taxonomy", and `lat`/`lng` are latitude and longitude. The csv CAN contain other columns; they will be discarded during finalization. **If `lat`/`lng` are not present at this point, you'll need to go through the process of [geocoding](#geocoding), which requires an `address`.**
 
 ## <a name="pipeline"></a> The pipeline
 
