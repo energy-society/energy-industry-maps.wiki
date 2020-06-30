@@ -49,7 +49,7 @@ Once you're done editing, save the dataset and download it as a GeoJSON. You'll 
 ```
 python convert_geojson_to_csv.py <input_geojson> <output_csv>
 ```
-(**TODO: link**) to convert this file back into a CSV, which should now replace the source of truth.
+to convert this file back into a CSV, which should now replace the source of truth.
 
 ### <a name="validation"></a> Flow 3: Validation
 
