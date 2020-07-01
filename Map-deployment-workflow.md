@@ -22,7 +22,9 @@ where `idx` is a unique positive integer index, `tax` means "taxonomy", and `lat
 
 ## <a name="pipeline"></a> The pipeline
 
-The pipeline consist of four distinct "flows", steps which together take the data from initial spreadsheet to final form. They should be run in order. Geocoding and lat/lng correction are optional.
+The pipeline consist of several distinct "flows", steps which together take the data from initial spreadsheet to final form. They should be run in order. Geocoding and lat/lng correction are optional.
+
+All the scripts for the pipeline are in [the `pipeline/` folder](https://github.com/energy-society/energy-industry-maps/blob/master/pipeline/).
 
 ### <a name="geocoding"></a> Geocoding (optional)
 
@@ -30,7 +32,7 @@ The pipeline consist of four distinct "flows", steps which together take the dat
 
 If you need to obtain `lat`/`lng` from `address`, there are a few options. You can:
 * Go to the [U.S. Census Bureau's Geocoder](https://geocoding.geo.census.gov/geocoder/), which does batch geocoding via CSV file upload, or programmatic REST access. For these maps, batch is probably good. They offer a sample CSV that shows what format is needed in order to get valid results.
-* Use the [geocoding script](https://github.com/energy-society/energy-industry-maps/pipeline) in this repo to geocode the data using the Google Geocoding API. In order to use it, you'll need to paste your API key into the script. (It should be obvious where.) Prerequisite: A valid API key. **N.B.: Google's geocoding API is not free!** There are plenty of resources elsewhere online about how to set up an API key/account. Usage:
+* Use the [geocoding script](https://github.com/energy-society/energy-industry-maps/blob/master/pipeline/geocode_w_google.py) in this repo to geocode the data using the Google Geocoding API. In order to use it, you'll need to paste your API key into the script. (It should be obvious where.) Prerequisite: A valid API key. **N.B.: Google's geocoding API is not free!** There are plenty of resources elsewhere online about how to set up an API key/account. Usage:
 ```
 python geocode_w_google.py <input_csv> <output_csv>
 ```
@@ -60,7 +62,7 @@ It's possible there are alternate names floating around for categories, e.g. "Bu
 ```
 python normalize.py <csv_input> <csv_output>
 ```
-to fix these things.
+to fix these things. The script is [here](https://github.com/energy-society/energy-industry-maps/blob/master/pipeline/normalize.py).
 
 ### <a name="validation"></a> Validation
 
@@ -72,7 +74,7 @@ Now we want to check that the data is valid. This consists of several checks:
 - no missing values in critical fields (e.g. lat/lng, company name, primary category)
 - no misspelled cities (detected by low-frequency entries similar to others)
 
-Validate the data by running
+Validate the data using [the validation script](https://github.com/energy-society/energy-industry-maps/blob/master/pipeline/validate.py) by running
 ```
 python validate.py <source_of_truth_csv>
 ```
@@ -83,7 +85,7 @@ If validation passes, we can move on!
 
 ### <a name="finalization"></a> Finalization
 
-<img alt="finalization flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-4-finalization.png" width=750 />
+<img alt="finalization flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/finalization-flow.png" width=750 />
 
 Once the data has been validated, we can _finalize_ it, i.e. convert the data into the form in which it will be served in the app. To do this, run
 ```
