@@ -4,10 +4,11 @@ This page documents the process for how to get from a spreadsheet of companies t
 
 - [The spreadsheet](#spreadsheet)
 - [The pipeline](#pipeline)
-  - [Flow 1: Geocoding (optional)](#geocoding)
-  - [Flow 2: Lat/lng correction (optional)](#latlng-correction)
-  - [Flow 3: Validation](#validation)
-  - [Flow 4: Finalization](#finalization)
+  - [Geocoding (optional)](#geocoding)
+  - [Lat/lng correction (optional)](#latlng-correction)
+  - [Normalization](#normalization)
+  - [Validation](#validation) <- you should at least get through this
+  - [Finalization](#finalization)
 - [Hooking up the new map](#hooking-it-up)
   - [In-depth Git update instructions](#in-depth-git)
 
@@ -23,9 +24,9 @@ where `idx` is a unique positive integer index, `tax` means "taxonomy", and `lat
 
 The pipeline consist of four distinct "flows", steps which together take the data from initial spreadsheet to final form. They should be run in order. Geocoding and lat/lng correction are optional.
 
-### <a name="geocoding"></a> Flow 1: Geocoding (optional)
+### <a name="geocoding"></a> Geocoding (optional)
 
-<img alt="geocoding flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-1-geocoding.png" width=400 />
+<img alt="geocoding flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/geocoding-flow.png" width=400 />
 
 If you need to obtain `lat`/`lng` from `address`, there are a few options. You can:
 * Go to the [U.S. Census Bureau's Geocoder](https://geocoding.geo.census.gov/geocoder/), which does batch geocoding via CSV file upload, or programmatic REST access. For these maps, batch is probably good. They offer a sample CSV that shows what format is needed in order to get valid results.
@@ -35,9 +36,9 @@ python geocode_w_google.py <input_csv> <output_csv>
 ```
 This script requires Python 3.8 or later.
 
-### <a name="latlng-correction"></a> Flow 2: Lat/lng correction (optional)
+### <a name="latlng-correction"></a> Lat/lng correction (optional)
 
-<img alt="lat/lng correction flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-2-latlng-correction.png" width=600 />
+<img alt="lat/lng correction flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/latlng-correction-flow.png" width=600 />
 
 If you've attached lat/lng to all the data by hand, it's possible you won't need this step. If you used a geocoding service, however, then there's a good chance that several entities will have ended up at exactly the same location, and will end up stacked on top of one another in the map.
 
@@ -51,9 +52,19 @@ python convert_geojson_to_csv.py <input_geojson> <output_csv>
 ```
 to convert this file back into a CSV, which should now replace the source of truth.
 
-### <a name="validation"></a> Flow 3: Validation
+### <a name="normalization"></a> Normalization
 
-<img alt="validation flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-3-validation.png" width=750 />
+**TODO: add diagram**
+
+It's possible there are alternate names floating around for categories, e.g. "Buildings" vs. "Built Environment". And was it "IoT/IIoT" or "IIoT/IoT"? For us _homo sapiens_, we don't care, but the code can't handle it. Run
+```
+python normalize.py <csv_input> <csv_output>
+```
+to fix these things.
+
+### <a name="validation"></a> Validation
+
+<img alt="validation flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/validation-flow.png" width=750 />
 
 Now we want to check that the data is valid. This consists of several checks:
 - all listed categories are valid members of the official taxonomy
@@ -70,13 +81,13 @@ If validation fails, there are issues that need to be corrected in the data befo
 
 If validation passes, we can move on!
 
-### <a name="finalization"></a> Flow 4: Finalization
+### <a name="finalization"></a> Finalization
 
 <img alt="finalization flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/flow-4-finalization.png" width=750 />
 
 Once the data has been validated, we can _finalize_ it, i.e. convert the data into the form in which it will be served in the app. To do this, run
 ```
-python finalize.py <source_of_truth_csv> <name_of_location>
+python finalize.py <source_of_truth_csv> <location_id>
 ```
 If the data is invalid, the operation will fail and you'll have to go back to the validation step.
 
