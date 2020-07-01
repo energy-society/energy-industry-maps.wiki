@@ -24,7 +24,7 @@ where `idx` is a unique positive integer index, `tax` means "taxonomy", and `lat
 
 The pipeline consist of several distinct "flows", steps which together take the data from initial spreadsheet to final form. They should be run in order. Geocoding and lat/lng correction are optional.
 
-All the scripts for the pipeline are in [the `pipeline/` folder](https://github.com/energy-society/energy-industry-maps/blob/master/pipeline/).
+All the scripts for the pipeline are in [the `pipeline/` folder](https://github.com/energy-society/energy-industry-maps/blob/master/pipeline).
 
 ### <a name="geocoding"></a> Geocoding (optional)
 
