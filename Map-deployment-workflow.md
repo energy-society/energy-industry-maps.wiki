@@ -87,7 +87,7 @@ If validation passes, we can move on!
 
 <img alt="finalization flow diagram" src="https://github.com/energy-society/energy-industry-maps/raw/develop/doc/finalization-flow.png" width=750 />
 
-Once the data has been validated, we can _finalize_ it, i.e. convert the data into the form in which it will be served in the app. To do this, run
+Once the data has been validated, we can _finalize_ it, i.e. convert the data into the form in which it will be served in the app. To do this, run [the finalization script](https://github.com/energy-society/energy-industry-maps/blob/master/pipeline/finalize.py) with
 ```
 python finalize.py <source_of_truth_csv> <location_id>
 ```
