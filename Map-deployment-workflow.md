@@ -91,6 +91,8 @@ Once the data has been validated, we can _finalize_ it, i.e. convert the data in
 ```
 python finalize.py <source_of_truth_csv> <location_id>
 ```
+where `location_id` is the ID of the particular map you're working on, as defined in [the config](https://github.com/energy-society/energy-industry-maps/blob/master/src/config.json), e.g. `silicon-valley` or `chicago`.
+
 If the data is invalid, the operation will fail and you'll have to go back to the validation step.
 
 If the data is valid, the operation will succeed and create a JSON in the appropriate folder.
