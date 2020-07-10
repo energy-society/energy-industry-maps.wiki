@@ -113,4 +113,4 @@ If the data is valid, the operation will succeed and do two things:
 * Create a JSON in the appropriate location (`public/data/<location_id>-<dataset_hash>.json`)
 * Update the `"datasetHash"` value for the corresponding section in the config (`src/config.json`)
 
-Stage these two files using `git add` (and stage the removal of the old data with `git rm`, if applicable), then `git commit` the result and push to GitHub. This change is ready for submission and testing!
+Stage these two files using `git add` (and stage the removal of the old data with `git rm`, if applicable), then `git commit` the result. The commit should look something like [this one](https://github.com/energy-society/energy-industry-maps/commit/19fe637c7b558446c5000f23f784fed6b8fd2708). Finally, push to GitHub. This change is ready for submission and testing!
